@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juno - Egyptian Singer/Songwriter</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: 
+                linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 25%, rgba(240, 147, 251, 0.8) 50%, rgba(245, 87, 108, 0.8) 75%, rgba(79, 172, 254, 0.8) 100%),
+                url('https://i.imgur.com/PCGMTOj.png');
+            background-size: 400% 400%, cover;
+            background-position: center, center;
+            background-attachment: fixed;
+            animation: gradientShift 15s ease infinite;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+            100% { transform: translateY(0px) rotate(360deg); opacity: 0.7; }
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .bio-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .bio-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 60px 0;
+        }
+
+        .image-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .media-section {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            margin: 60px 0;
+            align-items: start;
+        }
+
+        .youtube-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .youtube-section h3 {
+            font-size: 1.8rem;
+            margin: 0 0 20px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .media-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .media-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .media-card h4 {
+            font-size: 1.5rem;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+        }
+
+        .media-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0 0 25px 0;
+            opacity: 0.9;
+        }
+
+        .media-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .youtube-btn {
+            background: linear-gradient(45deg, #ff0000, #ff4444);
+            color: white;
+        }
+
+        .youtube-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3);
+            background: linear-gradient(45deg, #cc0000, #ff0000);
+        }
+
+        .spotify-btn {
+            background: linear-gradient(45deg, #1db954, #1ed760);
+            color: white;
+        }
+
+        .spotify-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 185, 84, 0.3);
+            background: linear-gradient(45deg, #1aa34a, #1db954);
+        }
+
+        .spotify-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 20px;
+        }
+
+        .spotify-section h3 {
+            font-size: 1.4rem;
+            margin: 0 0 15px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .links-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .linktree-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .linktree-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .music-notes {
+            position: fixed;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+            animation: musicFloat 25s infinite linear;
+        }
+
+        .note1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .note2 { top: 30%; right: 8%; animation-delay: -8s; }
+        .note3 { bottom: 20%; left: 12%; animation-delay: -15s; }
+
+        @keyframes musicFloat {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            25% { transform: translateY(-30px) rotate(90deg); opacity: 0.6; }
+            50% { transform: translateY(-10px) rotate(180deg); opacity: 0.3; }
+            75% { transform: translateY(-40px) rotate(270deg); opacity: 0.6; }
+            100% { transform: translateY(0px) rotate(360deg); opacity: 0.3; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .bio-section { padding: 25px; margin: 20px 0; }
+            .bio-text { font-size: 1.1rem; }
+            .gallery { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+            .media-section { 
+                grid-template-columns: 1fr; 
+                gap: 30px; 
+            }
+            .spotify-section { 
+                position: static; 
+                order: -1; 
+            }
+            .spotify-embed iframe { 
+                height: 152px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="music-notes note1">♪</div>
+    <div class="music-notes note2">♫</div>
+    <div class="music-notes note3">♪</div>
+
+    <div class="container">
+        <header>
+            <h1>JUNO</h1>
+            <p class="subtitle">Jannah Emam • Egyptian Singer/Songwriter</p>
+        </header>
+
+        <section class="bio-section">
+            <p class="bio-text">
+                Jannah Emam aka Juno is an Egyptian singer/songwriter, musician and composer; born and raised in the city of Cairo. With a growing audience in the Middle East, Juno's desires to evolve her craft beyond Cairo, encouraged her recent move to Berlin.
+                <br><br>
+                Through her tender voice and ethereal productions, Juno's soulful musical delivery crafts alternate worlds from spacious melodies and playful instrumentalism. You will find that Juno's curiosity for different music shows as she continues to explore the oceans of sounds.
+            </p>
+        </section>
+
+        <section class="gallery">
+            <div class="image-card">
+                <img src="https://i.imgur.com/PCGMTOj.png" alt="Juno performing" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+            </div>
+            <div class="image-card">
+                <img src="https://i.imgur.com/4yfhUv4.png" alt="Juno portrait" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+            </div>
+            <div class="image-card">
+                <img src="https://i.imgur.com/IthEVDn.png" alt="Juno artistic shot" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+            </div>
+            <div class="image-card">
+                <img src="https://i.imgur.com/uFAS1CD.png" alt="Juno music session" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+            </div>
+        </section>
+
+        <section class="media-section">
+            <div class="youtube-section">
+                <h3>🎬 Watch on YouTube</h3>
+                <div class="media-card">
+                    <div class="media-icon">📺</div>
+                    <h4>Latest Videos & Music</h4>
+                    <p>Discover Juno's latest music videos, live performances, and behind-the-scenes content</p>
+                    <a href="https://www.youtube.com/@justjunoo" target="_blank" rel="noopener noreferrer" class="media-btn youtube-btn">
+                       ▶️ Watch on YouTube
+                    </a>
+                </div>
+            </div>
+            
+            <div class="spotify-section">
+                <h3>🎵 Listen on Spotify</h3>
+                <div class="media-card">
+                    <div class="media-icon">🎧</div>
+                    <h4>Stream Now</h4>
+                    <p>Listen to Juno's ethereal sounds and soulful musical delivery</p>
+                    <a href="https://open.spotify.com/track/6jNFBaCURvVWBncn0GrZD2" target="_blank" rel="noopener noreferrer" class="media-btn spotify-btn">
+                        🎧 Play on Spotify
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="links-section">
+            <a href="https://linktr.ee/just.junoo" target="_blank" rel="noopener noreferrer" class="linktree-btn">
+                🎵 Connect with Juno
+            </a>
+        </section>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a59d41d18a5daf',t:'MTc1OTc1ODQ4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
